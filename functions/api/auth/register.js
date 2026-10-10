@@ -152,8 +152,8 @@ export async function onRequestPost({ request, env }) {
       }, 409);
     }
 
-    return json({
+        return json({
       error: 'Registration diagnostic: ' + errorMessage
     }, 500);
   }
-          }
+}
