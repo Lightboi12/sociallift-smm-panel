@@ -1,44 +1,42 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#6d28d9" />
-  <title>SocialLift™ SMM Panel</title>
-  <link rel="stylesheet" href="/style.css" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#171a37">
+  <title>SocialLift™ Panel</title>
+  <link rel="stylesheet" href="/style.css">
 </head>
 <body>
-  <div class="shell">
-    <aside class="sidebar" id="sidebar">
-      <div class="brand"><span class="brand-icon">S</span><span>SocialLift<span class="tm">™</span><small>SMM PANEL</small></span></div>
-      <nav>
-        <button class="nav active" data-page="dashboard">▦ <span>Dashboard</span></button>
-        <button class="nav" data-page="services">◈ <span>Services</span></button>
-        <button class="nav" data-page="orders">↗ <span>Orders</span></button>
-        <button class="nav" data-page="wallet">◉ <span>Wallet</span></button>
-        <button class="nav" data-page="referrals">♧ <span>Referrals</span></button>
-        <button class="nav" data-page="support">✉ <span>Support</span></button>
-        <button class="nav" data-page="reseller">⌘ <span>Reseller API</span></button>
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+      <div class="brand-row">
+        <div class="brand-mark">ϟ</div>
+        <div class="brand-word">SocialLift<sup>™</sup><small>GROWTH CONSOLE</small></div>
+        <button class="sidebar-close" id="sidebarClose" aria-label="Close menu">×</button>
+      </div>
+      <div class="nav-caption">WORKSPACE</div>
+      <nav class="nav-list">
+        <button class="nav active" data-page="dashboard"><span class="nav-icon">▦</span><span>Overview</span></button>
+        <button class="nav" data-page="neworder"><span class="nav-icon">＋</span><span>New order</span></button>
+        <button class="nav" data-page="services"><span class="nav-icon">⬡</span><span>Services</span></button>
+        <button class="nav" data-page="orders"><span class="nav-icon">▤</span><span>Orders</span></button>
+        <button class="nav" data-page="wallet"><span class="nav-icon">▱</span><span>Wallet</span></button>
+        <button class="nav" data-page="referrals"><span class="nav-icon">♧</span><span>Referrals</span></button>
+        <button class="nav" data-page="support"><span class="nav-icon">♧</span><span>Support</span></button>
+        <button class="nav" data-page="reseller"><span class="nav-icon">⚿</span><span>Reseller API</span></button>
       </nav>
-      <div class="side-note"><div class="online-dot"></div><div><b>SocialLift™ support</b><small>Help is one tap away</small></div></div>
+      <div class="side-help"><div class="help-icon">♧</div><h3>Need a hand?</h3><p>Our support desk is here to help.</p><button data-goto="support">Get support <span>→</span></button></div>
     </aside>
-    <main class="main">
-      <header class="topbar"><button class="menu" id="menuBtn" aria-label="Open menu">☰</button><div><div class="eyebrow">SOCIAL MEDIA GROWTH</div><h1 id="pageTitle">Dashboard</h1></div><div class="user-pill"><span class="avatar">A</span><span><b>Anonymous</b><small>Demo view</small></span></div></header>
-      <section class="welcome"><div><p class="eyebrow light">WELCOME TO SOCIALLIFT™</p><h2>Grow your socials.<br><span>Lift your brand.</span></h2><p class="welcome-text">Manage social media growth services from one simple panel.</p><button class="primary" data-goto="services">Explore services <span>→</span></button></div><div class="orb"><div class="orb-inner">SL<span>↗</span></div><div class="float-card">✦ &nbsp; Grow smarter</div></div></section>
-      <div class="notice"><span>ⓘ</span><div><b>Preview mode</b><p>This is a preview of SocialLift™. Customer balances, payment processing, order history and admin permissions must be fully tested and secured before accepting real customers.</p></div></div>
-      <section id="content">
-        <div class="stats">
-          <article class="stat"><div class="stat-icon purple">◈</div><span>Total orders</span><strong>—</strong><small>Order history setup pending</small></article>
-          <article class="stat"><div class="stat-icon blue">◉</div><span>Wallet balance</span><strong>—</strong><small>Wallet connection pending</small></article>
-          <article class="stat"><div class="stat-icon green">↗</div><span>Completed orders</span><strong>—</strong><small>Order history setup pending</small></article>
-          <article class="stat"><div class="stat-icon orange">♧</div><span>Referrals</span><strong>—</strong><small>Referral tracking setup pending</small></article>
-        </div>
-        <div class="grid-two">
-          <article class="panel"><div class="panel-head"><div><h3>Quick actions</h3><p>Get started with your panel</p></div><span class="mini-icon">✦</span></div><div class="action-list"><button data-goto="services"><span class="action-icon">◈</span><span><b>Browse services</b><small>Explore provider catalogue</small></span><span class="arrow">→</span></button><button data-goto="orders"><span class="action-icon">↗</span><span><b>Track an order</b><small>View order tracking</small></span><span class="arrow">→</span></button><button data-goto="support"><span class="action-icon">✉</span><span><b>Get support</b><small>Visit customer support</small></span><span class="arrow">→</span></button></div></article>
-          <article class="panel sl-shortcuts"><div class="panel-head"><div><h3>Your account</h3><p>Useful links in one place</p></div><span class="mini-icon">✦</span></div><div class="action-list"><button data-goto="wallet"><span class="action-icon">◉</span><span><b>Wallet</b><small>Balance and transactions</small></span><span class="arrow">→</span></button><button data-goto="referrals"><span class="action-icon">♧</span><span><b>Referrals</b><small>Invite friends and track rewards</small></span><span class="arrow">→</span></button><button data-goto="support"><span class="action-icon">✉</span><span><b>Customer support</b><small>Get help with your account</small></span><span class="arrow">→</span></button></div></article>
-        </div>
-      </section>
-      <footer>© 2026 SocialLift™ <span>Made for social growth</span></footer>
+    <main class="main-area">
+      <header class="topbar">
+        <button class="menu-btn" id="menuBtn" aria-label="Open navigation">☰</button>
+        <div class="top-title"><div class="breadcrumbs">Workspace <span>/</span> <b id="crumbTitle">New order</b></div><h1 id="pageTitle">New order</h1></div>
+        <div class="top-actions"><div class="system-status"><i></i> All systems normal</div><div class="user-pill"><span class="avatar">A</span><span><b>Guest</b><small>Welcome</small></span></div></div>
+      </header>
+      <section id="content" class="page-content"></section>
+      <footer class="footer"><span>© 2026 SocialLift™ Panel</span><span>✓ &nbsp; Secure workspace · Mobile friendly</span></footer>
     </main>
   </div>
   <script src="/app.js"></script>

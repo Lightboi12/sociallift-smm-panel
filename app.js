@@ -1,10 +1,133 @@
-const content=document.getElementById('content'),title=document.getElementById('pageTitle'),sidebar=document.getElementById('sidebar'),original=content.innerHTML;
-let services=[];
-const escapeHtml=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-async function loadServices(){try{const r=await fetch('/api/services'),data=await r.json();if(!r.ok)throw Error(data.error||'Service request failed');services=Array.isArray(data.services)?data.services:[];const status=document.getElementById('apiStatus'),text=document.getElementById('providerText');if(status){status.textContent='Connected';status.style.background='#dcfce7';status.style.color='#166534'}if(text)text.textContent=`Catalogue loaded: ${services.length} services returned by the provider.`;if(document.getElementById('serviceTable'))renderServices()}catch(e){const status=document.getElementById('apiStatus'),text=document.getElementById('providerText');if(status)status.textContent='Not configured';if(text)text.textContent='Provider catalogue is not connected yet. Set RSS_API_KEY as a Cloudflare Pages secret and deploy again.';const box=document.getElementById('serviceTable');if(box)box.innerHTML='<div class="empty">Could not load services. Check the provider connection and try again.</div>'}}
-function showPage(page){document.querySelectorAll('.nav').forEach(b=>b.classList.toggle('active',b.dataset.page===page));const labels={dashboard:'Dashboard',services:'Services',orders:'Orders',wallet:'Wallet',referrals:'Referrals',support:'Support',reseller:'Reseller API'};title.textContent=labels[page]||'Dashboard';sidebar.classList.remove('open');if(page==='dashboard'){content.innerHTML=original;loadServices();return}if(page==='services'){content.innerHTML=`<div class="catalog"><div class="catalog-head"><div><h3>Service catalogue</h3><p>Live services fetched securely from Really Simple Social.</p></div><input class="search" id="serviceSearch" placeholder="Search services…" /></div><div id="serviceTable"><div class="empty">Loading services…</div></div><p class="muted" style="margin-top:14px">Order submission remains protected until customer authentication and payment safeguards are installed.</p></div><div id="orderPanel" class="catalog" style="display:none;margin-top:18px"></div><div id="actionMessage" role="status" style="margin-top:12px"></div>`;renderServices();document.getElementById('serviceSearch').addEventListener('input',renderServices);loadServices();return}if(page==='orders'){content.innerHTML=`<div class="catalog"><h3>Order tracking</h3><p>Enter a provider order ID to check its status.</p><form id="trackForm" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px"><input class="search" id="trackOrderId" inputmode="numeric" placeholder="Provider order ID" required><button class="primary-btn" type="submit">Check status</button></form><div id="trackResult" style="margin-top:14px"></div><p class="muted">This does not provide saved customer order history.</p></div>`;document.getElementById('trackForm').addEventListener('submit',trackOrder);return}const info={wallet:['Wallet & deposits','Customer balances and deposits are not migrated. Do not accept payments or promise balances in this starter build.'],referrals:['Referral program','Referral tracking and rewards need a persistent database and anti-abuse rules.'],support:['Support center','Support tickets need secure user accounts and database storage.'],reseller:['Reseller API','Reseller keys and customer access must be authenticated before enabling API access.']};const [heading,desc]=info[page]||['Coming soon','This section is a preview.'];content.innerHTML=`<div class="catalog"><h3>${heading}</h3><p>${desc}</p><div class="empty">This feature is not connected yet.</div></div>`}
-function renderServices(){const box=document.getElementById('serviceTable');if(!box)return;const q=(document.getElementById('serviceSearch')?.value||'').toLowerCase(),rows=services.filter(s=>`${s.name} ${s.category} ${s.service} ${s.type}`.toLowerCase().includes(q));if(!rows.length){box.innerHTML=`<div class="empty">${services.length?'No matching services found.':'No services loaded. Check RSS_API_KEY and deployment.'}</div>`;return}box.innerHTML=`<div class="table-wrap"><table><thead><tr><th>ID</th><th>Service</th><th>Category</th><th>Rate</th><th>Min</th><th>Max</th><th>Type</th><th>Action</th></tr></thead><tbody>${rows.map(s=>`<tr><td>${escapeHtml(s.service)}</td><td><b>${escapeHtml(s.name)}</b></td><td>${escapeHtml(s.category)}</td><td>${escapeHtml(s.rate)}</td><td>${escapeHtml(s.min)}</td><td>${escapeHtml(s.max)}</td><td><span class="tag">${escapeHtml(s.type)}</span></td><td><button type="button" class="primary-btn" data-order-service="${escapeHtml(s.service)}" style="padding:8px 12px">Order</button></td></tr>`).join('')}</tbody></table></div>`}
-function openOrderForm(id){const s=services.find(x=>String(x.service)===String(id)),panel=document.getElementById('orderPanel');if(!s||!panel)return;panel.style.display='block';panel.innerHTML=`<div class="catalog-head"><div><h3>Place an order</h3><p>${escapeHtml(s.name)} · Service ID ${escapeHtml(s.service)}</p></div><button type="button" class="secondary-btn" id="closeOrder">Close</button></div><form id="placeOrderForm"><input type="hidden" id="orderServiceId" value="${escapeHtml(s.service)}"><label for="orderLink" style="display:block;margin:14px 0 6px">Target link</label><input class="search" id="orderLink" type="url" placeholder="https://…" required style="width:100%;box-sizing:border-box"><label for="orderQuantity" style="display:block;margin:14px 0 6px">Quantity (min ${escapeHtml(s.min)}, max ${escapeHtml(s.max)})</label><input class="search" id="orderQuantity" type="number" min="${escapeHtml(s.min)}" max="${escapeHtml(s.max)}" step="1" required style="width:100%;box-sizing:border-box"><p>Estimated provider cost: <b id="estimatedCost">—</b></p><p class="muted">Estimate only; this is not a customer charge or wallet deduction.</p><button class="primary-btn" type="submit">Submit order</button><div id="orderFormMessage" role="status" style="margin-top:12px"></div></form>`;const qty=document.getElementById('orderQuantity'),cost=document.getElementById('estimatedCost');qty.addEventListener('input',()=>{const n=Number(qty.value),rate=Number(s.rate);cost.textContent=n>0&&Number.isFinite(rate)?(rate*n/1000).toFixed(4):'—'});document.getElementById('closeOrder').onclick=()=>panel.style.display='none';document.getElementById('placeOrderForm').addEventListener('submit',submitOrder);panel.scrollIntoView({behavior:'smooth',block:'start'})}
-async function submitOrder(e){e.preventDefault();const out=document.getElementById('orderFormMessage'),btn=e.currentTarget.querySelector('button[type="submit"]'),payload={service:document.getElementById('orderServiceId').value,link:document.getElementById('orderLink').value.trim(),quantity:Number(document.getElementById('orderQuantity').value)};out.textContent='Submitting…';btn.disabled=true;try{const r=await fetch('/api/order',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)}),d=await r.json();if(!r.ok)throw Error(d.error||'Order could not be submitted.');out.textContent=`Order accepted. Provider order ID: ${d.order}. Save this ID to track it.`}catch(err){out.textContent=err.message||'Could not submit order.'}finally{btn.disabled=false}}
-async function trackOrder(e){e.preventDefault();const out=document.getElementById('trackResult'),id=document.getElementById('trackOrderId').value.trim();out.textContent='Checking status…';try{const r=await fetch('/api/order-status',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({order:id})}),d=await r.json();if(!r.ok)throw Error(d.error||'Could not retrieve status.');const s=d.status||{};out.innerHTML=`<div class="empty"><b>Order ${escapeHtml(id)}</b><br>Status: ${escapeHtml(s.status||'Unknown')}<br>Charge: ${escapeHtml(s.charge??'—')}<br>Start count: ${escapeHtml(s.start_count??'—')}<br>Remains: ${escapeHtml(s.remains??'—')}</div>`}catch(err){out.textContent=err.message||'Could not retrieve status.'}}
-document.addEventListener('click',e=>{const nav=e.target.closest('[data-page]');if(nav)showPage(nav.dataset.page);const go=e.target.closest('[data-goto]');if(go)showPage(go.dataset.goto);const order=e.target.closest('[data-order-service]');if(order)openOrderForm(order.dataset.orderService)});document.getElementById('menuBtn')?.addEventListener('click',()=>sidebar.classList.toggle('open'));loadServices();
+(() => {
+  const content = document.getElementById('content');
+  const title = document.getElementById('pageTitle');
+  const crumb = document.getElementById('crumbTitle');
+  const sidebar = document.getElementById('sidebar');
+  const backdrop = document.getElementById('drawerBackdrop');
+  let services = [];
+  let selectedService = null;
+  const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const money = value => '₦' + Number(value || 0).toLocaleString('en-NG', {minimumFractionDigits:2, maximumFractionDigits:2});
+
+  function closeDrawer(){sidebar.classList.remove('open');backdrop.classList.remove('visible');document.body.classList.remove('drawer-open');}
+  function openDrawer(){sidebar.classList.add('open');backdrop.classList.add('visible');document.body.classList.add('drawer-open');}
+  document.getElementById('menuBtn')?.addEventListener('click', () => sidebar.classList.contains('open') ? closeDrawer() : openDrawer());
+  document.getElementById('sidebarClose')?.addEventListener('click', closeDrawer);
+  backdrop?.addEventListener('click', closeDrawer);
+  document.addEventListener('keydown', e => { if(e.key === 'Escape') closeDrawer(); });
+
+  async function loadServices(){
+    try {
+      const response = await fetch('/api/services');
+      const data = await response.json();
+      if(!response.ok) throw new Error(data.error || 'Could not load services');
+      services = Array.isArray(data.services) ? data.services : [];
+      refreshServiceControls();
+      const count = document.getElementById('serviceCount');
+      if(count) count.textContent = `${services.length.toLocaleString()} services available`;
+      const table = document.getElementById('serviceTable');
+      if(table) renderServices();
+    } catch(error) {
+      const box = document.getElementById('serviceTable');
+      if(box) box.innerHTML = '<div class="empty">Service catalogue could not load. Please try again later.</div>';
+      const count = document.getElementById('serviceCount');
+      if(count) count.textContent = 'Catalogue temporarily unavailable';
+    }
+  }
+
+  function platformOf(service){
+    const text = `${service.category || ''} ${service.name || ''}`.toLowerCase();
+    const platforms = ['Instagram','TikTok','YouTube','Facebook','Telegram','X / Twitter','Spotify','Twitch','Discord','Threads','LinkedIn','Snapchat'];
+    return platforms.find(p => text.includes(p.toLowerCase().split(' / ')[0])) || (service.category || 'Other');
+  }
+  function refreshServiceControls(){
+    const platform = document.getElementById('orderPlatform');
+    const service = document.getElementById('orderService');
+    if(!platform || !service) return;
+    const currentPlatform = platform.value || 'All platforms';
+    const allPlatforms = [...new Set(services.map(platformOf))].sort((a,b)=>a.localeCompare(b));
+    platform.innerHTML = '<option>All platforms</option>' + allPlatforms.map(p=>`<option>${esc(p)}</option>`).join('');
+    if(allPlatforms.includes(currentPlatform)) platform.value = currentPlatform;
+    const filtered = services.filter(s => platform.value === 'All platforms' || platformOf(s) === platform.value);
+    const current = service.value;
+    service.innerHTML = '<option value="">Select a service</option>' + filtered.map(s=>`<option value="${esc(s.service)}">${esc(s.name)} · ${money(s.rate)} / 1,000</option>`).join('');
+    if(filtered.some(s=>String(s.service)===current)) service.value = current;
+    updateOrderSummary();
+  }
+  function getSelected(){return services.find(s=>String(s.service)===String(document.getElementById('orderService')?.value)) || null;}
+  function updateOrderSummary(){
+    const s=getSelected(); const qty=Number(document.getElementById('orderQuantity')?.value || 0); selectedService=s;
+    const rate=Number(s?.rate || 0); const total=qty>0 && rate>=0 ? rate*qty/1000 : 0;
+    const serviceName=document.getElementById('summaryService'); if(serviceName) serviceName.textContent=s?.name || '—';
+    const summaryQty=document.getElementById('summaryQuantity'); if(summaryQty) summaryQty.textContent=qty>0?qty.toLocaleString('en-NG'):'1,000';
+    const summaryRate=document.getElementById('summaryRate'); if(summaryRate) summaryRate.textContent=s?money(rate):money(0);
+    const estimate=document.getElementById('estimatedCharge'); if(estimate) estimate.textContent=money(total);
+    const totalBox=document.getElementById('summaryTotal'); if(totalBox) totalBox.textContent=money(total);
+    const min=document.getElementById('orderQuantity'); if(min && s){min.min=String(s.min||1);min.max=String(s.max||100000000);min.placeholder=`Min ${s.min||1} · Max ${s.max||'—'}`;}
+  }
+  function orderPage(){
+    content.innerHTML = `
+      <p class="page-kicker">ORDER CENTER</p><h2 class="page-heading">Create a new order</h2><p class="page-subtitle">Choose a service, add your public content link and submit your order.</p>
+      <div class="order-layout">
+        <section class="card"><form class="order-form" id="orderForm">
+          <div class="field"><label for="orderPlatform">Platform</label><select id="orderPlatform"><option>All platforms</option></select></div>
+          <div class="field"><label for="orderService">Service</label><select id="orderService" required><option value="">Select a service</option></select></div>
+          <div class="field"><label for="orderLink">Public post / profile URL</label><input id="orderLink" type="url" placeholder="https://..." required></div>
+          <div class="field"><label for="orderQuantity">Quantity</label><input id="orderQuantity" type="number" min="1" step="1" value="1000" required></div>
+          <div class="field"><label>Estimated charge</label><div class="estimate" id="estimatedCharge">₦0.00</div></div>
+          <div class="order-notice"><strong>ⓘ</strong><span>Only submit links you own or have permission to promote. Delivery depends on provider availability and platform rules.</span></div>
+          <button class="submit-order" type="submit">Submit order <span>→</span></button>
+          <p class="form-message" id="orderMessage">Sign in to place an order.</p>
+        </form></section>
+        <aside class="card summary-card"><div class="summary-icon">♧</div><h2>Order summary</h2><p>Review your selection before submitting.</p>
+          <div class="summary-row"><span>Service</span><strong id="summaryService">—</strong></div>
+          <div class="summary-row"><span>Quantity</span><strong id="summaryQuantity">1,000</strong></div>
+          <div class="summary-row"><span>Rate / 1,000</span><strong id="summaryRate">₦0.00</strong></div>
+          <div class="summary-total"><span>Estimated total</span><strong id="summaryTotal">₦0.00</strong></div>
+        </aside>
+      </div>`;
+    document.getElementById('orderPlatform').addEventListener('change', refreshServiceControls);
+    document.getElementById('orderService').addEventListener('change', updateOrderSummary);
+    document.getElementById('orderQuantity').addEventListener('input', updateOrderSummary);
+    document.getElementById('orderForm').addEventListener('submit', e=>{
+      e.preventDefault();
+      const message=document.getElementById('orderMessage');
+      message.textContent='Please sign in before placing an order. Order submission stays locked until customer account and payment protections are fully enabled.';
+      const accountButton=document.getElementById('slAccountButton');
+      if(accountButton) accountButton.click();
+    });
+    refreshServiceControls();
+  }
+  function dashboardPage(){
+    content.innerHTML=`<div class="dashboard-hero"><p class="page-kicker" style="color:#d4ceff">WELCOME TO SOCIALLIFT™</p><h2>Grow your socials.<br>Lift your brand.</h2><p>Manage social media growth services from one simple panel.</p><button class="primary-btn" data-goto="neworder">Create a new order →</button></div><div class="dashboard-grid"><article class="dashboard-tile"><div class="summary-icon">＋</div><b>New order</b><p>Choose a service and prepare your next campaign.</p><button class="secondary-btn" data-goto="neworder">Start order →</button></article><article class="dashboard-tile"><div class="summary-icon">⬡</div><b>Browse services</b><p id="serviceCount">Loading service catalogue…</p><button class="secondary-btn" data-goto="services">View services →</button></article><article class="dashboard-tile"><div class="summary-icon">♧</div><b>Need support?</b><p>Find quick answers with SocialLift customer care.</p><button class="secondary-btn" data-goto="support">Get support →</button></article></div>`;
+    loadServices();
+  }
+  function servicesPage(){
+    content.innerHTML=`<p class="page-kicker">SERVICE DIRECTORY</p><h2 class="page-heading">Browse services</h2><p class="page-subtitle">Search the live catalogue connected to the provider.</p><div class="catalog"><div class="catalog-head"><div><h3>Available services</h3><p id="serviceCount">Loading catalogue…</p></div><input class="search" id="serviceSearch" placeholder="Search services…" aria-label="Search services"></div><div id="serviceTable"><div class="empty">Loading services…</div></div></div>`;
+    document.getElementById('serviceSearch').addEventListener('input',renderServices);renderServices();loadServices();
+  }
+  function renderServices(){
+    const box=document.getElementById('serviceTable');if(!box)return;
+    const q=(document.getElementById('serviceSearch')?.value||'').toLowerCase();
+    const rows=services.filter(s=>`${s.name} ${s.category} ${s.service} ${s.type}`.toLowerCase().includes(q));
+    if(!rows.length){box.innerHTML=`<div class="empty">${services.length?'No matching services found.':'No services loaded. Please check the provider connection.'}</div>`;return;}
+    box.innerHTML=`<div class="table-wrap"><table><thead><tr><th>ID</th><th>Service</th><th>Category</th><th>Rate / 1,000</th><th>Min</th><th>Max</th><th>Action</th></tr></thead><tbody>${rows.map(s=>`<tr><td>${esc(s.service)}</td><td><b>${esc(s.name)}</b></td><td>${esc(s.category)}</td><td>${esc(s.rate)}</td><td>${esc(s.min)}</td><td>${esc(s.max)}</td><td><button class="primary-btn" data-order-service="${esc(s.service)}">Select</button></td></tr>`).join('')}</tbody></table></div>`;
+  }
+  async function ordersPage(){
+    content.innerHTML=`<p class="page-kicker">ORDER HISTORY</p><h2 class="page-heading">Track an order</h2><p class="page-subtitle">Check the current status of a provider order using its order ID.</p><div class="catalog"><form id="trackForm" style="display:flex;gap:12px;flex-wrap:wrap"><input class="search" id="trackOrderId" inputmode="numeric" placeholder="Provider order ID" required><button class="primary-btn" type="submit">Check status</button></form><div id="trackResult" style="margin-top:18px"></div><p class="muted">Saved customer order history is not yet available.</p></div>`;
+    document.getElementById('trackForm').addEventListener('submit',async e=>{e.preventDefault();const out=document.getElementById('trackResult');out.textContent='Checking status…';try{const r=await fetch('/api/order-status',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({order:document.getElementById('trackOrderId').value.trim()})});const d=await r.json();if(!r.ok)throw Error(d.error||'Could not retrieve status');const s=d.status||{};out.innerHTML=`<div class="empty"><b>Order ${esc(document.getElementById('trackOrderId').value)}</b><br>Status: ${esc(s.status||'Unknown')}<br>Charge: ${esc(s.charge??'—')}<br>Start count: ${esc(s.start_count??'—')}<br>Remains: ${esc(s.remains??'—')}</div>`;}catch(err){out.textContent=err.message||'Could not retrieve status.';}});
+  }
+  function placeholderPage(page){const info={wallet:['Wallet','Your wallet and transaction history will appear here once secure balance and payment processing are enabled.'],referrals:['Referrals','Referral links and reward tracking will appear here after the referral system is connected.'],support:['Support center','Use the customer care chat at the bottom-right for quick answers. Live support tickets are not connected yet.'],reseller:['Reseller API','Reseller API access is not enabled yet. API keys must be secured before this feature goes live.']};const [heading,desc]=info[page]||['Overview','Welcome to SocialLift™.'];content.innerHTML=`<p class="page-kicker">WORKSPACE</p><h2 class="page-heading">${heading}</h2><p class="page-subtitle">${desc}</p><div class="catalog"><h3>${heading}</h3><p>${desc}</p><div class="empty">This section is currently in preview mode.</div></div>`;}
+  function showPage(page){
+    const labels={dashboard:'Overview',neworder:'New order',services:'Services',orders:'Orders',wallet:'Wallet',referrals:'Referrals',support:'Support',reseller:'Reseller API'};
+    document.querySelectorAll('.nav').forEach(b=>b.classList.toggle('active',b.dataset.page===page));
+    title.textContent=labels[page]||'Overview';crumb.textContent=labels[page]||'Overview';closeDrawer();
+    if(page==='dashboard')dashboardPage();else if(page==='neworder')orderPage();else if(page==='services')servicesPage();else if(page==='orders')ordersPage();else placeholderPage(page);
+  }
+  document.addEventListener('click',e=>{
+    const nav=e.target.closest('[data-page]');if(nav){e.preventDefault();showPage(nav.dataset.page);return;}
+    const go=e.target.closest('[data-goto]');if(go){e.preventDefault();showPage(go.dataset.goto);return;}
+    const order=e.target.closest('[data-order-service]');if(order){showPage('neworder');setTimeout(()=>{const select=document.getElementById('orderService');if(select){select.value=order.dataset.orderService;updateOrderSummary();}},0);}
+  });
+  showPage('neworder');
+})();
