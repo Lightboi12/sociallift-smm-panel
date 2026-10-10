@@ -136,22 +136,20 @@ export async function onRequestPost({ request, env }) {
     });
 
   } catch (error) {
-    // Log technical details for diagnosis; never expose them to customers.
-    console.error('SocialLift registration error:', {
-      message: String(error?.message || error),
-      userId: userId || null
-    });
+  const errorMessage = String(error?.message || error);
 
-    const errorMessage = String(error?.message || '');
+  console.error('SocialLift registration error:', {
+    message: errorMessage,
+    userId: userId || null
+  });
 
-    if (/UNIQUE constraint failed/i.test(errorMessage)) {
-      return json({
-        error: 'That username or email is already registered.'
-      }, 409);
-    }
-
+  if (/UNIQUE constraint failed/i.test(errorMessage)) {
     return json({
-      error: 'Account creation failed. Please try again.'
-    }, 500);
+      error: 'That username or email is already registered.'
+    }, 409);
   }
+
+  return json({
+    error: 'Registration diagnostic: ' + errorMessage
+  }, 500);
   }
