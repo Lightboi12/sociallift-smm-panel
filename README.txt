@@ -1,17 +1,15 @@
-SocialLift™ compact design update
+SOCIALLIFT - OVERVIEW-ONLY UPDATE
 
-This ZIP contains the files to replace in the ROOT of your GitHub repository:
-- index.html
-- style.css
-- app.js
+This update changes the Overview dashboard layout to match the screenshot supplied by the user. The New Order, Services, Orders, Wallet, Referrals, Support, and Reseller API page templates are not redesigned by this update.
 
-What this update changes:
-1. Opens Overview first when a visitor loads the website.
-2. Makes the mobile sidebar, typography, buttons and form controls smaller.
-3. Keeps the customer-care chatbot by retaining the existing customer-care.js file already in your repository.
-4. Displays customer-facing service rates at 70% of the provider rate (30% lower).
+Files in this ZIP:
+- app.js: updates the Overview dashboard content; keeps the other page handlers in this app.js.
+- style.css: adds the Overview-specific responsive design.
 
-IMPORTANT PRICING NOTE:
-The 70% multiplier is a temporary display setting requested to lower the visible prices. It may be below your actual provider cost, so check your provider rates and business margin before accepting paid orders. In app.js, CUSTOMER_PRICE_FACTOR = 0.70. Use 1.00 for raw provider rates or choose a suitable multiplier. Actual order submission is still locked in this starter.
+Install:
+1. Download and extract this ZIP.
+2. In your GitHub repository root, replace app.js and style.css with the files from this folder.
+3. Do not replace index.html, auth-ui.js, customer-care.js, functions/, or wrangler.toml.
+4. Commit the changes to main and wait for Cloudflare Pages to deploy.
 
-Do NOT delete or replace auth-ui.js, customer-care.js, functions/, or wrangler.toml. Do not upload this ZIP itself as a single website file. Extract it, then upload the three files into the repository root and commit.
+The Overview statistics are display placeholders (zero balance/orders/spend) until connected to real customer/account data. Service prices and order handling are not changed by this Overview-only design update. Keep your provider API key private.

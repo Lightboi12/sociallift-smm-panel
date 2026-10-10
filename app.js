@@ -103,9 +103,41 @@
     refreshServiceControls();
   }
   function dashboardPage(){
-    content.innerHTML=`<div class="dashboard-hero"><p class="page-kicker" style="color:#d4ceff">WELCOME TO SOCIALLIFT™</p><h2>Grow your socials.<br>Lift your brand.</h2><p>Manage social media growth services from one simple panel.</p><button class="primary-btn" data-goto="neworder">Create a new order →</button></div><div class="dashboard-grid"><article class="dashboard-tile"><div class="summary-icon">＋</div><b>New order</b><p>Choose a service and prepare your next campaign.</p><button class="secondary-btn" data-goto="neworder">Start order →</button></article><article class="dashboard-tile"><div class="summary-icon">⬡</div><b>Browse services</b><p id="serviceCount">Loading service catalogue…</p><button class="secondary-btn" data-goto="services">View services →</button></article><article class="dashboard-tile"><div class="summary-icon">♧</div><b>Need support?</b><p>Find quick answers with SocialLift customer care.</p><button class="secondary-btn" data-goto="support">Get support →</button></article></div>`;
+    content.innerHTML=`
+      <section class="overview-intro">
+        <p class="page-kicker">YOUR BUSINESS AT A GLANCE</p>
+        <h2 class="overview-welcome">Welcome aboard <span>✦</span></h2>
+        <p class="overview-subtitle">Manage social promotion orders, wallet activity and reseller tools from one workspace.</p>
+      </section>
+      <section class="overview-hero">
+        <p class="overview-hero-kicker">YOUR GROWTH WORKSPACE</p>
+        <h2>Grow smarter.<br><span>Manage everything.</span></h2>
+        <p>A clean workspace for social media services, order tracking, wallet activity and reseller tools.</p>
+        <button class="primary-btn overview-cta" data-goto="neworder"><span class="cta-icon">⇥</span> Create account / Sign in <span class="cta-arrow">→</span></button>
+        <div class="overview-trust"><span>♢</span> Secure sign-in <i>•</i> Live order records</div>
+        <div class="overview-hero-mark">ϟ</div>
+      </section>
+      <section class="overview-stats" aria-label="Business statistics">
+        <article class="overview-stat"><div class="overview-stat-icon wallet-icon">▱</div><div><small>Available balance</small><strong>₦0.00</strong><span>Your wallet</span></div></article>
+        <article class="overview-stat"><div class="overview-stat-icon orders-icon">▣</div><div><small>Total orders</small><strong>0</strong><span>All-time orders</span></div></article>
+        <article class="overview-stat"><div class="overview-stat-icon progress-icon">⟳</div><div><small>In progress</small><strong>0</strong><span>Awaiting completion</span></div></article>
+        <article class="overview-stat"><div class="overview-stat-icon spent-icon">↗</div><div><small>Total spent</small><strong>₦0.00</strong><span>All-time purchases</span></div></article>
+      </section>
+      <section class="overview-recent card">
+        <div class="overview-section-head"><div><h3>Recent orders</h3><p>Your latest service activity</p></div><button class="overview-view-all" data-goto="orders">View all <span>→</span></button></div>
+        <div class="overview-empty"><div class="overview-empty-icon">▤</div><strong>No orders yet</strong><p>Orders you place will appear here.</p></div>
+      </section>
+      <section class="overview-quick card">
+        <h3>Quick actions</h3><div class="overview-quick-grid">
+          <button class="overview-quick-action" data-goto="neworder"><span>＋</span><b>New order</b><small>Start a campaign</small><i>→</i></button>
+          <button class="overview-quick-action" data-goto="services"><span>⬡</span><b>Browse services</b><small>Explore the catalogue</small><i>→</i></button>
+          <button class="overview-quick-action" data-goto="wallet"><span>▱</span><b>Wallet</b><small>Balance and payments</small><i>→</i></button>
+          <button class="overview-quick-action" data-goto="support"><span>♧</span><b>Customer support</b><small>Get help when needed</small><i>→</i></button>
+        </div>
+      </section>`;
     loadServices();
   }
+
   function servicesPage(){
     content.innerHTML=`<p class="page-kicker">SERVICE DIRECTORY</p><h2 class="page-heading">Browse services</h2><p class="page-subtitle">Search the live catalogue connected to the provider.</p><div class="catalog"><div class="catalog-head"><div><h3>Available services</h3><p id="serviceCount">Loading catalogue…</p></div><input class="search" id="serviceSearch" placeholder="Search services…" aria-label="Search services"></div><div id="serviceTable"><div class="empty">Loading services…</div></div></div>`;
     document.getElementById('serviceSearch').addEventListener('input',renderServices);renderServices();loadServices();
