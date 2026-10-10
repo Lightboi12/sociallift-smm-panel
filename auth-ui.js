@@ -180,8 +180,10 @@
   });
 
   installModal();
-  refreshPill();
-  request("/api/auth/me")
-    .then(data => { currentUser = data.user || null; refreshPill(); })
-    .catch(error => { currentUser = null; refreshPill(); console.warn("Session check:", error.message); });
+refreshPill();
+request("/api/auth/me")
+  .then(data => { currentUser = data.user || null; refreshPill(); })
+  .catch(error => { currentUser = null; refreshPill(); console.warn("Session check:", error.message); });
 })();
+
+// SocialLift login interface deployment update
