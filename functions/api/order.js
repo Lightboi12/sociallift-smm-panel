@@ -7,7 +7,7 @@ export async function onRequestPost({request,env}){
  let input;try{input=await request.json()}catch{return json({error:'Send a valid JSON request.'},400)}
  const serviceId=String(input.service??'').trim(),link=String(input.link??'').trim(),quantity=Number(input.quantity);
  if(!/^\\d+$/.test(serviceId))return json({error:'Invalid service ID.'},400);
- if(!/^https?:\\/\\/\\S+$/i.test(link)||link.length>2000)return json({error:'Enter a valid target URL.'},400);
+ if (!/^https?:\/\/\S+$/i.test(link) || link.length > 2000) return json({ error: "Invalid link" }, 400);
  if(!Number.isSafeInteger(quantity)||quantity<1)return json({error:'Quantity must be a positive whole number.'},400);
  try{
   const sb=new URLSearchParams({key:env.RSS_API_KEY,action:'services'});
