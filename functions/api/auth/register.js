@@ -67,6 +67,7 @@ export async function onRequestPost({ request, env }) {
 
     if (!userId) {
       console.error('Registration failed: database returned no new user ID.');
+
       return json({
         error: 'Account could not be created. Please try again.'
       }, 500);
@@ -79,12 +80,14 @@ export async function onRequestPost({ request, env }) {
     `).bind(code, userId).run();
 
     await env.DB.prepare(`
-      INSERT INTO wallets (user_id, balance_kobo) VALUES (?, 0)
+      INSERT INTO wallets (user_id, balance_kobo)
+      VALUES (?, 0)
     `).bind(userId).run();
 
     if (referralCode) {
       const referrer = await env.DB.prepare(`
-        SELECT id FROM users
+        SELECT id
+        FROM users
         WHERE UPPER(referral_code) = ? AND id != ?
         LIMIT 1
       `).bind(referralCode, userId).first();
@@ -136,20 +139,21 @@ export async function onRequestPost({ request, env }) {
     });
 
   } catch (error) {
-  const errorMessage = String(error?.message || error);
+    const errorMessage = String(error?.message || error);
 
-  console.error('SocialLift registration error:', {
-    message: errorMessage,
-    userId: userId || null
-  });
+    console.error('SocialLift registration error:', {
+      message: errorMessage,
+      userId: userId || null
+    });
 
-  if (/UNIQUE constraint failed/i.test(errorMessage)) {
+    if (/UNIQUE constraint failed/i.test(errorMessage)) {
+      return json({
+        error: 'That username or email is already registered.'
+      }, 409);
+    }
+
     return json({
-      error: 'That username or email is already registered.'
-    }, 409);
+      error: 'Registration diagnostic: ' + errorMessage
+    }, 500);
   }
-
-  return json({
-    error: 'Registration diagnostic: ' + errorMessage
-  }, 500);
-  }
+          }
