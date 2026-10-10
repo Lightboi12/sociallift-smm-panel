@@ -9,6 +9,12 @@ export async function onRequestPost({ request, env }) {
   catch (e) { return json({ error: e.message || 'Invalid request.' }, 400); }
 
   const username = String(body.username || '').trim();
+
+if (!/^[a-zA-Z0-9_.-]{3,24}$/.test(username)) {
+  return json({
+    error: 'Username must be 3–24 characters and may contain letters, numbers, dots, underscores, or hyphens.'
+  }, 400);
+}
   const email = String(body.email || '').trim().toLowerCase();
   const password = typeof body.password === 'string' ? body.password : '';
   if (!/^[a-zA-Z0-9_]{3,24}$/.test(username)) return json({ error: 'Username must be 3–24 characters using letters, numbers, or underscores.' }, 400);
