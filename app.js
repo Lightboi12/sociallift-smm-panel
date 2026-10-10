@@ -8,6 +8,10 @@
   let selectedService = null;
   const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const money = value => '₦' + Number(value || 0).toLocaleString('en-NG', {minimumFractionDigits:2, maximumFractionDigits:2});
+  // Temporary customer-facing discount: shows prices 30% lower than provider rates.
+  // Change to 1.00 to show the raw provider rate, or set your own multiplier.
+  const CUSTOMER_PRICE_FACTOR = 0.70;
+  const customerRate = service => Number(service?.rate || 0) * CUSTOMER_PRICE_FACTOR;
 
   function closeDrawer(){sidebar.classList.remove('open');backdrop.classList.remove('visible');document.body.classList.remove('drawer-open');}
   function openDrawer(){sidebar.classList.add('open');backdrop.classList.add('visible');document.body.classList.add('drawer-open');}
@@ -50,14 +54,14 @@
     if(allPlatforms.includes(currentPlatform)) platform.value = currentPlatform;
     const filtered = services.filter(s => platform.value === 'All platforms' || platformOf(s) === platform.value);
     const current = service.value;
-    service.innerHTML = '<option value="">Select a service</option>' + filtered.map(s=>`<option value="${esc(s.service)}">${esc(s.name)} · ${money(s.rate)} / 1,000</option>`).join('');
+    service.innerHTML = '<option value="">Select a service</option>' + filtered.map(s=>`<option value="${esc(s.service)}">${esc(s.name)} · ${money(customerRate(s))} / 1,000</option>`).join('');
     if(filtered.some(s=>String(s.service)===current)) service.value = current;
     updateOrderSummary();
   }
   function getSelected(){return services.find(s=>String(s.service)===String(document.getElementById('orderService')?.value)) || null;}
   function updateOrderSummary(){
     const s=getSelected(); const qty=Number(document.getElementById('orderQuantity')?.value || 0); selectedService=s;
-    const rate=Number(s?.rate || 0); const total=qty>0 && rate>=0 ? rate*qty/1000 : 0;
+    const rate=customerRate(s); const total=qty>0 && rate>=0 ? rate*qty/1000 : 0;
     const serviceName=document.getElementById('summaryService'); if(serviceName) serviceName.textContent=s?.name || '—';
     const summaryQty=document.getElementById('summaryQuantity'); if(summaryQty) summaryQty.textContent=qty>0?qty.toLocaleString('en-NG'):'1,000';
     const summaryRate=document.getElementById('summaryRate'); if(summaryRate) summaryRate.textContent=s?money(rate):money(0);
@@ -111,7 +115,7 @@
     const q=(document.getElementById('serviceSearch')?.value||'').toLowerCase();
     const rows=services.filter(s=>`${s.name} ${s.category} ${s.service} ${s.type}`.toLowerCase().includes(q));
     if(!rows.length){box.innerHTML=`<div class="empty">${services.length?'No matching services found.':'No services loaded. Please check the provider connection.'}</div>`;return;}
-    box.innerHTML=`<div class="table-wrap"><table><thead><tr><th>ID</th><th>Service</th><th>Category</th><th>Rate / 1,000</th><th>Min</th><th>Max</th><th>Action</th></tr></thead><tbody>${rows.map(s=>`<tr><td>${esc(s.service)}</td><td><b>${esc(s.name)}</b></td><td>${esc(s.category)}</td><td>${esc(s.rate)}</td><td>${esc(s.min)}</td><td>${esc(s.max)}</td><td><button class="primary-btn" data-order-service="${esc(s.service)}">Select</button></td></tr>`).join('')}</tbody></table></div>`;
+    box.innerHTML=`<div class="table-wrap"><table><thead><tr><th>ID</th><th>Service</th><th>Category</th><th>Rate / 1,000</th><th>Min</th><th>Max</th><th>Action</th></tr></thead><tbody>${rows.map(s=>`<tr><td>${esc(s.service)}</td><td><b>${esc(s.name)}</b></td><td>${esc(s.category)}</td><td>${esc(money(customerRate(s)))}</td><td>${esc(s.min)}</td><td>${esc(s.max)}</td><td><button class="primary-btn" data-order-service="${esc(s.service)}">Select</button></td></tr>`).join('')}</tbody></table></div>`;
   }
   async function ordersPage(){
     content.innerHTML=`<p class="page-kicker">ORDER HISTORY</p><h2 class="page-heading">Track an order</h2><p class="page-subtitle">Check the current status of a provider order using its order ID.</p><div class="catalog"><form id="trackForm" style="display:flex;gap:12px;flex-wrap:wrap"><input class="search" id="trackOrderId" inputmode="numeric" placeholder="Provider order ID" required><button class="primary-btn" type="submit">Check status</button></form><div id="trackResult" style="margin-top:18px"></div><p class="muted">Saved customer order history is not yet available.</p></div>`;
@@ -127,7 +131,7 @@
   document.addEventListener('click',e=>{
     const nav=e.target.closest('[data-page]');if(nav){e.preventDefault();showPage(nav.dataset.page);return;}
     const go=e.target.closest('[data-goto]');if(go){e.preventDefault();showPage(go.dataset.goto);return;}
-    const order=e.target.closest('[data-order-service]');if(order){showPage('neworder');setTimeout(()=>{const select=document.getElementById('orderService');if(select){select.value=order.dataset.orderService;updateOrderSummary();}},0);}
+    const order=e.target.closest('[data-order-service]');if(order){showPage('dashboard');setTimeout(()=>{const select=document.getElementById('orderService');if(select){select.value=order.dataset.orderService;updateOrderSummary();}},0);}
   });
-  showPage('neworder');
+  showPage('dashboard');
 })();
