@@ -157,7 +157,20 @@
     content.innerHTML=`<p class="page-kicker">WALLET & PAYMENTS</p><h2 class="page-heading">Your wallet</h2><p class="page-subtitle">Manage your SocialLift balance and review deposit requests.</p>
       <section class="wallet-balance-card"><div><span>AVAILABLE BALANCE</span><strong id="walletBalance">₦0.00</strong><small id="walletAccountHint">Sign in to view your personal balance.</small></div><div class="wallet-balance-symbol">₦</div></section>
       <div class="wallet-columns"><section class="card wallet-add-card"><h3>Add funds</h3><p>Choose a payment method and enter the amount you want to add.</p>
-        <form id="walletTopupForm"><div class="field"><label for="walletAmount">Amount (NGN)</label><input id="walletAmount" type="number" min="500" max="1000000" step="100" placeholder="e.g. 5000" required></div>
+        <form id="walletTopupForm">
+  <div class="field">
+    <label for="walletAmount">Amount (NGN)</label>
+    <input
+      id="walletAmount"
+      type="number"
+      min="100"
+      max="1000000"
+      step="100"
+      placeholder="e.g. 5000"
+      required
+    >
+  </div>
+</form>
         <div class="field"><label for="walletMethod">Payment method</label><select id="walletMethod" required><option value="paystack">Paystack — card / supported methods</option><option value="flutterwave">Flutterwave — supported methods</option><option value="korapay">KoraPay — card / bank transfer</option><option value="bank_transfer">Bank transfer — manual review</option></select></div>
         <div class="wallet-method-note" id="walletMethodNote">Paystack checkout will be available after the payment keys and server-side verification are configured.</div>
         <button class="submit-order" type="submit">Create deposit request <span>→</span></button><div class="wallet-message" id="walletMessage" role="status"></div></form>
