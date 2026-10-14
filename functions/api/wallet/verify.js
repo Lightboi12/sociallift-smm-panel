@@ -5,6 +5,8 @@ import {
   readJson
 } from "../auth/_shared.js";
 
+import { creditPaystackPayment } from "./_credit.js";
+
 export async function onRequestPost({ request, env }) {
   try {
     if (!env.DB || !env.PAYSTACK_SECRET_KEY) {
@@ -88,18 +90,24 @@ export async function onRequestPost({ request, env }) {
       }
     );
 
+    if (!response.ok) {
+      return json({
+        error: "Unable to confirm payment with Paystack."
+      }, 502);
+    }
+
     const result = await response.json();
     const transaction = result.data;
 
     const validPayment =
-      response.ok &&
       result.status === true &&
       transaction?.status === "success" &&
       transaction?.reference === payment.payment_reference &&
       transaction?.currency === "NGN" &&
-      Number(transaction?.amount) === Number(payment.amount_kobo) &&
+      Number.isSafeInteger(Number(transaction?.amount)) &&
+      Number(transaction.amount) === Number(payment.amount_kobo) &&
       transaction?.customer?.email?.toLowerCase() ===
-        user.email.toLowerCase();
+        String(user.email).toLowerCase();
 
     if (!validPayment) {
       return json({
@@ -107,22 +115,21 @@ export async function onRequestPost({ request, env }) {
       }, 400);
     }
 
-    /*
-     * Do not credit the wallet here until the atomic,
-     * idempotent payment-credit operation is implemented.
-     * The webhook and verification endpoint must share
-     * the same safe credit operation to prevent duplicate credits.
-     */
+    const credit = await creditPaystackPayment(env, reference);
 
     return json({
-      error: "Payment verified, but wallet credit processing needs to be completed safely. Please contact support."
-    }, 503);
+      success: true,
+      already_processed: credit.already_processed,
+      balance_kobo: credit.balance_kobo,
+      balance_naira: credit.balance_naira,
+      currency: "NGN"
+    });
 
   } catch (error) {
     console.error("Payment verification error:", error);
 
     return json({
-      error: "Unable to verify your payment right now."
+      error: "Payment verification or wallet crediting failed. Please contact support if your payment was successful."
     }, 500);
   }
         }
