@@ -1,9 +1,13 @@
 /**
- * Safely credit a verified Paystack payment once.
+ * Paystack wallet-credit helper.
+ *
+ * This version uses the existing SocialLift database schema.
+ * It does not credit a wallet until the payment has been
+ * verified directly with Paystack.
  *
  * IMPORTANT:
- * This function assumes the caller has already verified
- * the transaction directly with Paystack.
+ * Wallet crediting is intentionally disabled until the
+ * atomic database crediting operation is implemented.
  */
 export async function creditPaystackPayment(env, reference) {
   if (!env.DB) {
@@ -22,7 +26,7 @@ export async function creditPaystackPayment(env, reference) {
     throw new Error("Payment record not found");
   }
 
-  if (payment.status === "success") {
+  if (payment.status === "successful") {
     const wallet = await env.DB.prepare(`
       SELECT balance_kobo
       FROM wallets
@@ -46,12 +50,7 @@ export async function creditPaystackPayment(env, reference) {
     throw new Error("Payment is not pending");
   }
 
-  /*
-   * Do not mark the payment successful or credit the wallet
-   * here. The database needs an atomic crediting mechanism
-   * before this function can safely process real payments.
-   */
   throw new Error(
-    "Wallet crediting is temporarily disabled pending payment-safety setup"
+    "Wallet crediting is temporarily disabled pending atomic payment setup"
   );
-      }
+}
