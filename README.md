@@ -1,4 +1,4 @@
-# SocialLift SMM Panel — Cloudflare Pages starter
+# SocialLift SMM Panel 
 
 This is a Cloudflare Pages-compatible starter with a responsive purple/white SocialLift UI and a server-side Really Simple Social service-catalogue proxy.
 
