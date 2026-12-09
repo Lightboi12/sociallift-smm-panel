@@ -8,3 +8,6 @@ database_name = "sociallift-db"
 database_id = "1e6e24d8-17df-4874-b7ba-5096435a076f"
 [vars]
 PROVIDER_API_URL = "https://orcasmm.com/api/v2"
+PRICE_MULTIPLIER = "1950"
+WELCOME_FOLLOWERS_SERVICE_ID = ""
+WELCOME_LIKES_SERVICE_ID = ""
