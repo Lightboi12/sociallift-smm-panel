@@ -1,0 +1,8 @@
+name = "sociallift-smm-panel"
+compatibility_date = "2026-10-09"
+pages_build_output_dir = "."
+
+[[d1_databases]]
+binding = "DB"
+database_name = "sociallift-db"
+database_id = "1e6e24d8-17df-4874-b7ba-5096435a076f"
