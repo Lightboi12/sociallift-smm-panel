@@ -58,9 +58,16 @@ export async function onRequestPost({ request, env }) {
     return json({ ok: true, user: { id: userId, username, email, role: 'customer', referral_code: code }, welcome_bonus_status: row?.s },
       201, { 'Set-Cookie': sessionCookie(token), 'Cache-Control': 'no-store' });
   } catch (error) {
-    const msg = String(error?.message || error);
-    console.error('registration error:', msg);
-    if (/UNIQUE constraint failed/i.test(msg)) return json({ error: 'That username or email is already registered.' }, 409);
-    return json({ error: 'Registration failed. Please try again.' }, 500);
+  const msg = String(error?.message || error);
+
+  console.error('registration error:', error);
+
+  if (/UNIQUE constraint failed/i.test(msg)) {
+    return json({ error: 'That username or email is already registered.' }, 409);
   }
-}
+
+  return json({
+    error: 'Registration failed.',
+    debug: msg
+  }, 500);
+  }
