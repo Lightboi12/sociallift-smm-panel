@@ -20,7 +20,9 @@ export async function onRequestPost({ request, env }) {
     return json({ ok: true, user: { id: user.id, username: user.username, email: user.email, role: user.role } },
       200, { 'Set-Cookie': sessionCookie(token), 'Cache-Control': 'no-store' });
   } catch (e) {
-    console.error('login error', e?.message);
-    return json({ error: 'Login failed. Please try again.' }, 500);
+  console.error('login error:', e);
+  return json({
+    error: 'Login failed.',
+    debug: e?.message || String(e)
+  }, 500);
   }
-}
