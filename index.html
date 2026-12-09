@@ -1,46 +1,93 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#171a37">
-  <title>SocialLift™ Panel</title>
-  <link rel="stylesheet" href="/style.css">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#171a37">
+<title>SocialLift™ — Grow your social media, fast</title>
+<meta name="description" content="Affordable social media growth services with instant wallet checkout, live order tracking and a 5% referral programme.">
+<link rel="stylesheet" href="/assets/css/app.css">
 </head>
 <body>
-  <div class="drawer-backdrop" id="drawerBackdrop"></div>
-  <div class="app-shell">
-    <aside class="sidebar" id="sidebar" aria-label="Main navigation">
-      <div class="brand-row">
-        <div class="brand-mark">ϟ</div>
-        <div class="brand-word">SocialLift<sup>™</sup><small>GROWTH CONSOLE</small></div>
-        <button class="sidebar-close" id="sidebarClose" aria-label="Close menu">×</button>
-      </div>
-      <div class="nav-caption">WORKSPACE</div>
-      <nav class="nav-list">
-        <button class="nav active" data-page="dashboard"><span class="nav-icon">▦</span><span>Overview</span></button>
-        <button class="nav" data-page="neworder"><span class="nav-icon">＋</span><span>New order</span></button>
-        <button class="nav" data-page="services"><span class="nav-icon">⬡</span><span>Services</span></button>
-        <button class="nav" data-page="orders"><span class="nav-icon">▤</span><span>Orders</span></button>
-        <button class="nav" data-page="wallet"><span class="nav-icon">▱</span><span>Wallet</span></button>
-        <button class="nav" data-page="referrals"><span class="nav-icon">♧</span><span>Referrals</span></button>
-        <button class="nav" data-page="support"><span class="nav-icon">♧</span><span>Support</span></button>
-        <button class="nav" data-page="reseller"><span class="nav-icon">⚿</span><span>Reseller API</span></button>
-      </nav>
-      <div class="side-help"><div class="help-icon">♧</div><h3>Need a hand?</h3><p>Our support desk is here to help.</p><button data-goto="support">Get support <span>→</span></button></div>
-    </aside>
-    <main class="main-area">
-      <header class="topbar">
-        <button class="menu-btn" id="menuBtn" aria-label="Open navigation">☰</button>
-        <div class="top-title"><div class="breadcrumbs">Workspace <span>/</span> <b id="crumbTitle">New order</b></div><h1 id="pageTitle">New order</h1></div>
-        <div class="top-actions"><div class="system-status"><i></i> All systems normal</div><div class="user-pill"><span class="avatar">A</span><span><b>Guest</b><small>Welcome</small></span></div></div>
-      </header>
-      <section id="content" class="page-content"></section>
-      <footer class="footer"><span>© 2026 SocialLift™ Panel</span><span>✓ &nbsp; Secure workspace · Mobile friendly</span></footer>
-    </main>
+<header class="top"><div class="wrap">
+  <a class="brand" href="/"><i>ϟ</i>SocialLift<sup>™</sup></a>
+  <button class="burger" id="burger" aria-label="Menu">☰</button>
+  <nav id="nav">
+    <a href="#services">Services</a><a href="#how">How it works</a><a href="#referral">Referrals</a><a href="#faq">FAQ</a>
+    <a href="/login.html">Log in</a><a class="btn sm" href="/login.html#register">Get started</a>
+  </nav>
+</div></header>
+
+<section class="hero"><div class="wrap">
+  <div>
+    <div class="eyebrow">Social growth, simplified</div>
+    <h1>Grow your audience. <span>Spend less time on it.</span></h1>
+    <p class="lead">Followers, likes, views and more for Instagram, TikTok, YouTube and beyond — pay from your wallet in naira and track every order live.</p>
+    <div class="cta"><a class="btn" href="/login.html#register">Create free account →</a><a class="btn ghost" href="#services">Browse services</a></div>
   </div>
-  <script src="/app.js"></script>
-  <script src="/auth-ui.js"></script>
-  <script src="/customer-care.js"></script>
+  <div class="hero-card">
+    <h3>LIVE SERVICE PRICES · PER 1,000</h3>
+    <div id="heroPrices"><div class="mini"><span>Loading prices…</span></div></div>
+  </div>
+</div></section>
+
+<div class="strip"><div class="wrap">
+  <div><b id="statServices">—</b><span>Services</span></div>
+  <div><b>₦100</b><span>Minimum top-up</span></div>
+  <div><b>24/7</b><span>Automated orders</span></div>
+  <div><b>5%</b><span>Referral commission</span></div>
+</div></div>
+
+<section class="block" id="why"><div class="wrap">
+  <div class="sec-head"><h2>Everything you need to grow</h2><p>A clean panel built for creators, agencies and resellers.</p></div>
+  <div class="grid3">
+    <div class="feat"><div class="ic">⚡</div><h3>Fast delivery</h3><p>Orders go to our network the moment you pay from your wallet — no waiting on manual approval.</p></div>
+    <div class="feat"><div class="ic">₦</div><h3>Naira wallet</h3><p>Top up securely with Paystack and spend your balance on any service. Every kobo is tracked in your history.</p></div>
+    <div class="feat"><div class="ic">◎</div><h3>Live tracking</h3><p>Watch every order move from pending to completed. If something can’t be delivered, you’re refunded automatically.</p></div>
+    <div class="feat"><div class="ic">♺</div><h3>Auto refunds</h3><p>Cancelled or partially delivered orders return to your wallet — only for what wasn’t delivered.</p></div>
+    <div class="feat"><div class="ic">🔒</div><h3>Private &amp; safe</h3><p>We never ask for your social passwords. Just a public link and a quantity.</p></div>
+    <div class="feat"><div class="ic">🎁</div><h3>Earn as you refer</h3><p>Share your link and earn 5% commission on every completed order from people you invite.</p></div>
+  </div>
+</div></section>
+
+<section class="block alt" id="how"><div class="wrap">
+  <div class="sec-head"><h2>How it works</h2><p>From sign-up to growth in three steps.</p></div>
+  <div class="grid3 steps">
+    <div class="feat"><span class="num">1</span><div class="ic">👤</div><h3>Create an account</h3><p>Sign up with your email in under a minute.</p></div>
+    <div class="feat"><span class="num">2</span><div class="ic">💳</div><h3>Add funds</h3><p>Top up your wallet with Paystack — card, transfer or USSD.</p></div>
+    <div class="feat"><span class="num">3</span><div class="ic">🚀</div><h3>Place an order</h3><p>Pick a service, paste your link, choose a quantity and go.</p></div>
+  </div>
+</div></section>
+
+<section class="block" id="services"><div class="wrap">
+  <div class="sec-head"><h2>Popular services</h2><p>Prices shown per 1,000. Sign in to see the full catalogue and order.</p></div>
+  <div class="card"><div class="scroll-x"><table class="tbl"><thead><tr><th>Service</th><th>Platform</th><th>Min–Max</th><th>Price / 1,000</th></tr></thead>
+    <tbody id="svcRows"><tr><td colspan="4" class="empty">Loading services…</td></tr></tbody></table></div></div>
+  <p style="text-align:center;margin-top:24px"><a class="btn" href="/login.html#register">See all services</a></p>
+</div></section>
+
+<section class="block alt" id="referral"><div class="wrap">
+  <div class="refband">
+    <div><div class="eyebrow" style="color:#ece8ff">Referral programme</div><h2>Invite friends. Earn 5% on every order.</h2>
+      <p>Every account gets a personal referral link. When people you invite complete orders, commission lands in your dashboard and you move it to your wallet with one tap. The first 100 members also get a free welcome boost of 500 followers or likes.</p></div>
+    <div style="text-align:right"><a class="btn light" href="/login.html#register">Get my link →</a></div>
+  </div>
+</div></section>
+
+<section class="block" id="faq"><div class="wrap">
+  <div class="sec-head"><h2>Questions, answered</h2></div>
+  <div class="faq">
+    <details><summary>Do you need my password?</summary><p>Never. You only provide a public link to your profile or post.</p></details>
+    <details><summary>How fast do orders start?</summary><p>Orders are sent to the network immediately. Start time depends on the service — each service page lists its typical speed.</p></details>
+    <details><summary>What if an order can’t be completed?</summary><p>Cancelled orders are refunded to your wallet in full, and partially delivered ones are refunded for the undelivered part.</p></details>
+    <details><summary>How do I pay?</summary><p>Top up your wallet with Paystack in Nigerian naira, then spend the balance on orders.</p></details>
+    <details><summary>Can accounts be private?</summary><p>No — the profile or post must be public until the order finishes.</p></details>
+  </div>
+</div></section>
+
+<footer class="site"><div class="wrap">
+  <span>© 2026 SocialLift™. All rights reserved.</span>
+  <span><a href="/login.html">Log in</a><a href="/login.html#register">Register</a><a href="#faq">FAQ</a></span>
+</div></footer>
+<script type="module" src="/assets/js/landing.js"></script>
 </body>
 </html>
