@@ -112,4 +112,3 @@ export async function createSession(env, userId) {
     .bind(userId, tokenHash, expiresAt).run();
   return token;
     }
-        
