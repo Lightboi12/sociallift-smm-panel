@@ -98,10 +98,8 @@ export async function onRequestPost({ request, env }) {
       );
 
       return json({
-        error: "Unable to start payment. Please try again."
-      }, 502);
-    }
-
+  error: `Unable to start payment: ${paymentData?.message || "unknown error"}`
+}, 502);
     return json({
       success: true,
       message: "Payment initialized.",
