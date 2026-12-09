@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#171a37"><title>Sign in · SocialLift™</title>
+<link rel="stylesheet" href="/assets/css/app.css">
+</head>
+<body>
+<div class="auth">
+  <aside class="auth-side">
+    <a class="brand" href="/"><i>ϟ</i>SocialLift<sup>™</sup></a>
+    <div><h2>Your growth workspace is one login away.</h2><p>Order services, top up in naira, track deliveries and earn 5% by referring friends.</p></div>
+    <small style="color:#8f95b5">© 2026 SocialLift™</small>
+  </aside>
+  <main class="auth-main"><div class="auth-box">
+    <a href="/" style="font-size:13px">← Back to home</a>
+    <h1 id="title" style="margin-top:14px;font-size:28px">Welcome back</h1>
+    <p id="sub" style="color:var(--muted);margin:8px 0 0">Sign in to your account.</p>
+    <div class="tabs"><button type="button" id="tabLogin" class="on">Sign in</button><button type="button" id="tabReg">Register</button></div>
+    <form id="form" novalidate>
+      <div class="field" id="uWrap" hidden><label for="username">Username</label><input id="username" autocomplete="username" maxlength="24" placeholder="e.g. light_user"><span class="hint">3–24 characters: letters, numbers, _ . -</span></div>
+      <div class="field"><label for="email">Email address</label><input id="email" type="email" autocomplete="email" maxlength="254" required></div>
+      <div class="field"><label for="password">Password</label><input id="password" type="password" autocomplete="current-password" maxlength="128" required><span class="hint" id="pwHint" hidden>At least 10 characters.</span></div>
+      <p class="hint" id="refNote" hidden></p>
+      <p class="msg" id="msg" role="status" aria-live="polite"></p>
+      <button class="btn block" id="submit" type="submit">Sign in</button>
+    </form>
+  </div></main>
+</div>
+<script type="module" src="/assets/js/auth.js"></script>
+</body>
+</html>
