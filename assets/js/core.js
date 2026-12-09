@@ -11,7 +11,12 @@ export async function api(url, { method = 'GET', body } = {}) {
   });
   let data = {};
   try { data = await res.json(); } catch {}
-  if (!res.ok) { const e = new Error(data.error || `Request failed (${res.status})`); e.status = res.status; e.data = data; throw e; }
+  if (!res.ok) {
+  const e = new Error(
+    data.debug
+      ? `${data.error} Details: ${data.debug}`
+      : data.error || `Request failed (${res.status})`
+  ); e.status = res.status; e.data = data; throw e; }
   return data;
 }
 
