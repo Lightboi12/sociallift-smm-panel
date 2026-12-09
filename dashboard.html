@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#171a37"><title>Dashboard · SocialLift™</title>
+<link rel="stylesheet" href="/assets/css/app.css">
+</head>
+<body>
+<div class="backdrop" id="backdrop"></div>
+<div class="shell">
+  <aside class="side" id="side" aria-label="Main navigation">
+    <a class="brand" href="/"><i>ϟ</i>SocialLift<sup>™</sup></a>
+    <div class="cap">WORKSPACE</div>
+    <a class="nav" href="#/overview" data-r="overview"><span class="ic">▦</span>Overview</a>
+    <a class="nav" href="#/new-order" data-r="new-order"><span class="ic">＋</span>New order</a>
+    <a class="nav" href="#/services" data-r="services"><span class="ic">⬡</span>Services</a>
+    <a class="nav" href="#/orders" data-r="orders"><span class="ic">▤</span>Orders</a>
+    <a class="nav" href="#/wallet" data-r="wallet"><span class="ic">₦</span>Wallet</a>
+    <a class="nav" href="#/referrals" data-r="referrals"><span class="ic">♡</span>Referrals</a>
+    <a class="nav" href="#/support" data-r="support"><span class="ic">✉</span>Support</a>
+    <a class="nav" href="/admin.html" id="adminLink" hidden><span class="ic">⚙</span>Admin</a>
+    <div class="foot"><b>Need a hand?</b><p>Open a ticket and we’ll get back to you.</p><a class="btn sm" href="#/support">Get support</a></div>
+  </aside>
+  <div class="main">
+    <header class="bar">
+      <button class="menu" id="menu" aria-label="Open menu">☰</button>
+      <h1 id="pageTitle">Overview</h1>
+      <div class="sp"></div>
+      <div class="who"><span class="av" id="av">?</span><span class="nm"><b id="uname">—</b></span><button class="btn light sm" id="logout">Sign out</button></div>
+    </header>
+    <main class="page" id="view" aria-live="polite"></main>
+  </div>
+</div>
+<script type="module" src="/assets/js/dashboard.js"></script>
+</body>
+</html>
