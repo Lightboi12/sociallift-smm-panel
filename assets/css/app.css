@@ -128,3 +128,5 @@ footer.site a{color:#c3c7e0;margin-left:20px}
 }
 @media(max-width:600px){.grid3{grid-template-columns:1fr}.hero{padding:56px 0 64px}.refband{padding:30px 24px}section.block{padding:54px 0}.who .nm{display:none}}
   
+
+[hidden]{display:none!important}
