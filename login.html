@@ -18,8 +18,8 @@
     <p id="sub" style="color:var(--muted);margin:8px 0 0">Sign in to your account.</p>
     <div class="tabs"><button type="button" id="tabLogin" class="on">Sign in</button><button type="button" id="tabReg">Register</button></div>
     <form id="form" novalidate>
-      <div class="field" id="uWrap" hidden><label for="username">Username</label><input id="username" autocomplete="username" maxlength="24" placeholder="e.g. light_user"><span class="hint">3–24 characters: letters, numbers, _ . -</span></div>
-      <div class="field"><label for="email">Email address</label><input id="email" type="email" autocomplete="email" maxlength="254" required></div>
+      <div class="field" id="uWrap" hidden><label for="username">Username</label><input id="username" autocomplete="off" maxlength="24" placeholder="e.g. light_user"><span class="hint">3–24 characters: letters, numbers, _ . -</span></div>
+      <div class="field"><label for="email">Email address</label><input id="email" type="email" autocomplete="username" maxlength="254" required></div>
       <div class="field"><label for="password">Password</label><input id="password" type="password" autocomplete="current-password" maxlength="128" required><span class="hint" id="pwHint" hidden>At least 10 characters.</span></div>
       <p class="hint" id="refNote" hidden></p>
       <p class="msg" id="msg" role="status" aria-live="polite"></p>
@@ -27,6 +27,6 @@
     </form>
   </div></main>
 </div>
-<script type="module" src="/assets/js/auth.js"></script>
+<script type="module" src="/assets/js/auth-ui.js"></script>
 </body>
 </html>
